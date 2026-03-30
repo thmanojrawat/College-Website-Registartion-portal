@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Topbar */
+.topbar {
+  background-color: #ffd325;
+  padding: 5px 0;
+  text-align: center;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.topbar span{
+  padding-left: 50%;
+  display: inline-block;
+  font-size: 1.8vmax;
+  animation: slide 10s linear infinite;
+}
+@keyframes slide {
+  from{
+    transform: translateX(100%);
+  }
+  to{
+    transform: translateX(-100%);
+  }
+}
+
+/* Header */
+.boxes {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px;
+}
+
+.box img {
+  max-width: 100%;
+  height: auto;
+}
+
+.apply-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.apply-btn img {
+  width: 12vmax;     /* control size */
+  height: auto;
+  max-width: 100%;
+}
+
+/* Navbar */
+nav {
+  background-color: #055d80;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffd325;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(rgba(93,100,107,0.7), rgba(47,59,71,0.7)),
+    url("img/clg home img.png") center/cover no-repeat;
+    background-attachment: fixed;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  font-size: 1.3rem;
+}
+
+/* Sections */
+section {
+  padding: 40px 20px;
+}
+
+#courses h2 {
+  text-align: center;
+  font-size: 2.125rem;
+  margin-bottom: 30px;
+  color: #055d80;
+}
+
+/* Grid Layout */
+.flexi .row1course,
+.flexi .row2course {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 30px;
+  gap: 40px;
+  /* column-gap: 20px; */ 
+}
+
+/* Cards */
+.course,
+.teacher {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.course:hover,
+.teacher:hover {
+  transform: scale(0.95);
+}
+
+.course img{
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.course a {
+  display: block;
+  margin-top: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  color: black;
+}
+
+/* Faculties Background */
+#faculties {
+  height: 140vh;
+  background: linear-gradient(rgba(93,100,107,0.7), rgba(47,59,71,0.7)),
+    url("img/clg home img.png") center/cover no-repeat;
+  background-attachment: fixed;
+  color: white;
+}
+#faculties h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #fff;
+}
+.teacher img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;   /* show full image */
+  background-color: #f2f2f2;
+  border-radius: 10px;
+}
+#faculties h2 {
+  color: white;
+}
+
+.teacher p {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #222;   /* or white if background dark */
+}
+
+
+/* Library */
+.library-section {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  background: linear-gradient(to right, #f0f4f8, #e2ebf0);
+}
+.library-btn {
+  background-color: #0077b6;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.library-btn:hover {
+  background-color: #023e8a;
+}
+
+/* Footer */
+.footer {
+  background-color: #1e293b;
+  color: white;
+  padding-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 20px;
+}
+
+.footer-box a {
+  color: #90e0ef;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  background-color: #0f172a;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .boxes {
+    flex-direction: column;
+    gap: 10px;
+  }
+  #faculties{
+    height: 320vh;
+  }
+  .flexi .row1course,
+  .flexi .row2course {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .course img,
+  .teacher img {
+    height: 200px;
+  }
+
+  
+}
+
+@media (max-width: 496px){
+  .footer-container{
+    flex-direction: column;
+    justify-content: center;
+    /* align-items: center; */
+  }
+}
